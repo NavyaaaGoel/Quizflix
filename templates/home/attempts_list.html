@@ -1,0 +1,37 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'home/css/dashboard.css' %}">
+{% endblock css %}
+{% block body %}
+<div class="page-wrapper col-md-8 mx-auto">
+  <h3>Your Attempts</h3>
+
+  {% if attempts %}
+    <ol class="list-group list-group-numbered mb-4">
+      {% for attempt in attempts %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ attempt.quiz.category.name }}</strong>
+            <div class="small text-muted">Started: {{ attempt.started_at }}</div>
+          </div>
+          <div class="text-end">
+            <div>Score: {{ attempt.score }} / {{ attempt.quiz.category.total_marks }}</div>
+            <div class="small">
+              Duration:
+              {% if attempt.finished_at %}
+                {{ attempt.duration_seconds }}s
+              {% else %}
+                <span class="text-danger">Unfinished</span>
+              {% endif %}
+            </div>
+            <a href="{% url 'attempt_detail' attempt.uid %}" class="btn btn-sm btn-outline-primary mt-2">View</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <div class="alert alert-info">You have no attempts yet — try a quiz!</div>
+  {% endif %}
+</div>
+{% endblock %}

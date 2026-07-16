@@ -1,0 +1,36 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'home/css/dashboard.css' %}">
+{% endblock css %}
+{% block body %}
+<div class="page-wrapper col-md-8 mx-auto">
+  <h3>Attempt — {{ attempt.quiz.category.name }}</h3>
+
+  <p>Score: {{ attempt.score }} / {{ attempt.quiz.category.total_marks }}</p>
+  <p>
+    Duration:
+    {% if attempt.finished_at %}
+      {{ attempt.duration_seconds }}s
+    {% else %}
+      <span class="text-danger">Unfinished</span>
+    {% endif %}
+  </p>
+
+
+  <h5>Answers</h5>
+<ul class="list-group">
+  {% if detailed_answers %}
+    {% for item in detailed_answers %}
+      <li class="list-group-item">
+        <strong>Question:</strong> {{ item.question }}<br>
+        <strong>Answer:</strong> {{ item.answer }}
+      </li>
+    {% endfor %}
+  {% else %}
+    <li class="list-group-item">No answers recorded.</li>
+  {% endif %}
+</ul>
+
+</div>
+{% endblock %}

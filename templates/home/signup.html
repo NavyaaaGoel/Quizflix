@@ -1,0 +1,36 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="auth-page-wrapper">
+  <div class="auth-card mx-auto">
+    <h4 class="auth-title mb-3">Sign Up</h4>
+
+    <form method="POST" class="auth-form needs-validation" novalidate>
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="usernameInput" class="form-label fw-bold">Username</label>
+        <input type="text" class="form-control" id="usernameInput" name="username" required>
+        <div class="invalid-feedback">Please Enter Valid Username.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="password1Input" class="form-label fw-bold">Password</label>
+        <input type="password" class="form-control" id="password1Input" name="password1" required>
+        <div class="invalid-feedback">Please Enter Valid Password.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="password2Input" class="form-label fw-bold">Confirm Password</label>
+        <input type="password" class="form-control" id="password2Input" name="password2" required>
+        <div class="invalid-feedback">Please Confirm Your Password.</div>
+      </div>
+
+      <div class="d-grid mt-2">
+        <button type="submit" class="btn btn-primary auth-btn" id="submitButton">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock body %}

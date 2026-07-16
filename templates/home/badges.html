@@ -1,0 +1,51 @@
+{# templates/home/badges.html #}
+{% extends 'home/base.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'home/css/dashboard.css' %}"> {# or utils.css #}
+{% endblock css %}
+
+{% block body %}
+<div class="container page-wrapper">
+  <div class="row">
+    <div class="col-12 mb-4">
+      <h2 class="text-white">Badges</h2>
+      <p class="text-white-50">Browse all available badges and see which ones you already have.</p>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    {% for item in badges_list %}
+      {% with badge=item.badge %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card badge-card h-100">
+          {% if badge.icon %}
+            <img src="{{ badge.icon.url }}" class="card-img-top badge-card-img" alt="{{ badge.name }}">
+          {% else %}
+            <div class="badge-placeholder-card d-flex align-items-center justify-content-center">
+              <strong>{{ badge.name|slice:":2" }}</strong>
+            </div>
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title mb-1">{{ badge.name }}</h5>
+            {% if badge.description %}
+              <p class="card-text text-white-50 small">{{ badge.description }}</p>
+            {% endif %}
+          </div>
+
+          {% if item.owned %}
+            <div class="owned-badge">Owned</div>
+          {% else %}
+            <div class="not-owned-badge">Not owned</div>
+          {% endif %}
+        </div>
+      </div>
+      {% endwith %}
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-secondary">No badges defined yet.</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

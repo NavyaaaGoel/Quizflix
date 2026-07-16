@@ -1,0 +1,174 @@
+.page-wrapper {
+  padding: 4rem 1rem 1rem 1rem;
+  color: #fff;
+}
+
+.list-group-item {
+  background-color: #111;
+  color: #fff;
+  border-color: #333;
+  transition: all 0.3s ease-in-out;
+}
+
+.list-group-item:hover {
+  background-color: #1c1c1c;
+}
+
+.badge {
+  background-color: #e50914 !important;
+}
+
+.list-group-numbered > li::before {
+  color: #e50914;
+}
+
+ol.list-group-numbered {
+  background: transparent;
+  border: none;
+}
+
+.attempt-card {
+  background-color: #111;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 1rem;
+  color: #fff;
+}
+
+.attempt-card .small {
+  color: #aaa;
+}
+
+.btn-outline-primary {
+  color: #e50914;
+  border-color: #e50914;
+}
+
+.btn-outline-primary:hover {
+  background-color: #e50914;
+  color: #fff;
+}
+
+.btn-primary {
+  background-color: #e50914 !important;
+  border-color: #e50914 !important;
+}
+
+.empty-state {
+  background-color: #111;
+  color: #aaa;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.page-wrapper h1,
+.page-wrapper h2,
+.page-wrapper h3,
+.page-wrapper h4,
+.page-wrapper h5 {
+  color: #fff;
+}
+
+.page-wrapper h3::after,
+.page-wrapper h4::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: #e50914;
+  margin-top: 0.4rem;
+  border-radius: 3px;
+}
+
+.text-muted {
+  color: #103ec7 !important;
+}
+
+/* Badges */
+.badge-card {
+  background: #111;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.badge-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 40px rgba(229, 9, 20, 0.25);
+}
+
+.badge-card .badge-card-img,
+.badge-card img.card-img-top {
+  height: 160px;
+  width: 100%;
+  object-fit: contain;
+  display: block;
+  filter: saturate(1.05);
+}
+
+.badge-placeholder-card {
+  height: 160px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-card .card-body {
+  padding: 12px;
+}
+.badge-card .card-title {
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+.badge-card .card-text {
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+.owned-badge,
+.not-owned-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  z-index: 5;
+}
+
+.owned-badge {
+  background: rgba(40, 167, 69, 0.95);
+  color: #fff;
+}
+
+.not-owned-badge {
+  background: rgba(232, 11, 11, 0.85);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 992px) {
+  .badge-card { min-height: 320px; }
+}
+@media (max-width: 576px) {
+  .badge-card .badge-card-img { height: 120px; }
+  .badge-placeholder-card { height: 120px; }
+}
+
+body {
+  background: url('/static/home/image/background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: #000; 
+  color: #fff;
+}

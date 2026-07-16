@@ -1,0 +1,42 @@
+.green {
+    color: green;
+}
+
+.red {
+    color: red;
+}
+
+
+.form-check-label {
+    cursor: pointer;
+}
+
+.answerList {
+    transition: all .3s ease-in-out;
+}
+
+.writeAnswerDiv {
+    display: block;
+
+}
+
+.quiz-nav .btn {
+  min-width: 110px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+.quiz-nav .btn.disabled,
+.quiz-nav .btn[aria-disabled="true"] {
+  pointer-events: none;          
+  opacity: 0.6;                 
+  filter: grayscale(40%);     
+  background-color: #ccc !important;
+  border-color: #ccc !important;
+  color: #333 !important;
+}
+
+.quiz-nav .btn:hover:not(.disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}

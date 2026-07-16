@@ -1,0 +1,54 @@
+    {% extends 'home/base.html' %}
+    {% block title %}
+    Quiz App
+    {% endblock title %}
+    {% block body %}
+
+    <div class="container-fluid page-wrapper">
+        {% if user.is_authenticated %}
+        <div class="mb-4 badges-section text-light">
+        <h3 class="fw-bold text-white mb-3 hello-user">Hello, {{ user.username }} !</h3>
+        <h4 class="fw-bold text-white">Your Badges</h4>
+        <div class="user-badges-list d-flex flex-wrap gap-3 mt-3">
+            {% for ub in user_badges %}
+            <div class="text-center user-badge">
+                {% if ub.badge.icon %}
+                <img src="{{ ub.badge.icon.url }}" alt="{{ ub.badge.name }}" class="badge-icon">
+                {% else %}
+                <div class="badge-placeholder">
+                    <small>{{ ub.badge.name|slice:":2" }}</small>
+                </div>
+                {% endif %}
+                <div class="small badge-name text-white-50 mt-2">{{ ub.badge.name }}</div>
+            </div>
+            {% empty %}
+            <div class="text-muted">No badges yet, play a quiz to earn one!</div>
+            {% endfor %}
+        </div>
+        </div>
+        {% endif %}
+
+        <div class="p-3 mx-auto d-flex justify-content-around flex-wrap">
+            {% for category in categories %}
+            <form method="post" action="{% url 'start_quiz' category.name %}">
+            {% csrf_token %}
+            <div class="card box_shadow" style="width: 18rem;">
+                <img src="{{ category.image.url }}" class="card-img-top card_image" alt="...">
+                <div class="card-body">
+                <h5 class="card-title text-white">{{ category.name|title }}</h5>
+                <p class="card-text text-white-50">{{ category.description }}</p>
+                <div class="d-flex justify-content-between text-white-50">
+                    <div>{{ category.total_questions }} Questions</div>
+                    <div>{{ category.total_marks }} Score</div>
+                </div>
+                <div class="d-grid mt-4">
+                    <a href="{% url 'start_quiz' category.name %}" class="btn btn-primary">Give Quiz</a>
+                </div>
+                </div>
+            </div>
+            </form>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% endblock body %}
