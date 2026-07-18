@@ -1,6 +1,6 @@
 # Quizflix 🎬
 
-Quizflix is a Netflix-inspired quiz platform built using Django. Users can take quizzes based on popular TV shows, earn badges, compete on leaderboards, and track their quiz history.
+Quizflix is a Netflix-inspired Quiz platform built using Django. Users can take quizzes based on popular TV shows, earn badges, compete on leaderboards, and track their quiz history.
 
 ---
 
